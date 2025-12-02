@@ -1,0 +1,289 @@
+# 🍦 Ice Cream Nutrition Calculator
+
+A comprehensive JavaScript library for calculating nutritional information for custom ice cream creations, inspired by popular mix-in style ice cream shops.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![npm version](https://badge.fury.io/js/icecream-nutrition-calc.svg)](https://badge.fury.io/js/icecream-nutrition-calc)
+[![Build Status](https://travis-ci.org/yourusername/icecream-nutrition-calc.svg?branch=main)](https://travis-ci.org/yourusername/icecream-nutrition-calc)
+
+## 📋 Overview
+
+This library provides accurate nutritional calculations for ice cream creations with multiple mix-ins, toppings, and serving sizes. Perfect for food apps, nutrition tracking tools, or menu planning applications.
+
+Whether you're building a custom ordering system or simply want to understand the nutritional impact of your favorite ice cream combinations, this calculator handles the complex math of combining multiple ingredients.
+
+## ✨ Features
+
+- **Accurate Calorie Calculations** - Precise calorie counting based on portion sizes and ingredients
+- **Comprehensive Nutrition Facts** - Track calories, fat, carbs, protein, sugar, and more
+- **Flexible Serving Sizes** - Support for multiple serving sizes (Like It, Love It, Gotta Have It)
+- **Mix-In Support** - Calculate nutrition for unlimited mix-in combinations
+- **Allergen Tracking** - Identify potential allergens in custom creations
+- **Export Functionality** - Generate nutrition labels in multiple formats
+
+## 🚀 Quick Start
+
+### Installation
+
+```bash
+npm install icecream-nutrition-calc
+```
+
+Or with yarn:
+
+```bash
+yarn add icecream-nutrition-calc
+```
+
+### Basic Usage
+
+```javascript
+import { IceCreamCalculator } from 'icecream-nutrition-calc';
+
+const calculator = new IceCreamCalculator();
+
+// Create a custom ice cream
+const myCreation = calculator.create({
+  base: 'sweet-cream',
+  size: 'love-it',
+  mixins: ['brownie', 'fudge', 'caramel'],
+  toppings: ['whipped-cream']
+});
+
+// Get nutritional information
+const nutrition = myCreation.getNutrition();
+console.log(nutrition);
+// Output: { calories: 850, fat: 42g, carbs: 98g, protein: 12g, ... }
+```
+
+## 📖 Documentation
+
+### Creating an Ice Cream
+
+```javascript
+const creation = calculator.create({
+  base: 'cake-batter',           // Base flavor
+  size: 'gotta-have-it',         // Serving size
+  mixins: [                      // Array of mix-ins
+    'chocolate-chips',
+    'cookie-dough',
+    'rainbow-sprinkles'
+  ],
+  toppings: ['cherry', 'fudge']  // Optional toppings
+});
+```
+
+### Supported Bases
+
+- Sweet Cream
+- Cake Batter
+- Chocolate
+- Strawberry
+- Mint
+- Cookie Dough
+- Peanut Butter
+- Coffee
+- And 20+ more flavors
+
+### Mix-In Options
+
+The calculator includes nutritional data for 50+ popular mix-ins:
+
+- **Candy**: M&Ms, Reese's, Snickers, Kit Kat
+- **Cookies**: Oreo, Chocolate Chip, Nutter Butter
+- **Brownies & Cakes**: Fudge Brownie, Cheesecake, Yellow Cake
+- **Fruits**: Strawberries, Bananas, Cherries, Blueberries
+- **Nuts**: Almonds, Pecans, Peanuts, Walnuts
+- **Sauces**: Fudge, Caramel, Marshmallow, Peanut Butter
+
+### Nutritional Information
+
+Each creation returns comprehensive nutritional data:
+
+```javascript
+{
+  calories: 850,
+  totalFat: '42g',
+  saturatedFat: '26g',
+  transFat: '1g',
+  cholesterol: '95mg',
+  sodium: '240mg',
+  totalCarbs: '98g',
+  dietaryFiber: '2g',
+  sugars: '82g',
+  protein: '12g',
+  allergens: ['milk', 'eggs', 'wheat', 'peanuts']
+}
+```
+
+## 🎯 Use Cases
+
+### Menu Planning Applications
+
+```javascript
+// Calculate nutrition for a signature creation
+const signatureItem = calculator.create({
+  base: 'birthday-cake',
+  size: 'love-it',
+  mixins: ['cake-batter', 'rainbow-sprinkles', 'fudge'],
+  name: 'Birthday Bash'
+});
+
+console.log(signatureItem.getNutritionLabel());
+```
+
+### Dietary Tracking
+
+```javascript
+// Find low-calorie options
+const healthierOption = calculator.create({
+  base: 'strawberry-sorbet',
+  size: 'like-it',
+  mixins: ['strawberries', 'blueberries'],
+  dietary: 'low-fat'
+});
+
+console.log(healthierOption.calories); // ~320 calories
+```
+
+### Allergen Management
+
+```javascript
+// Check for allergens
+const creation = calculator.create({
+  base: 'sweet-cream',
+  mixins: ['peanut-butter-cup', 'reeses']
+});
+
+if (creation.hasAllergen('peanuts')) {
+  console.log('Warning: Contains peanuts');
+}
+```
+
+## 🔧 Advanced Features
+
+### Batch Calculations
+
+```javascript
+const menu = [
+  { base: 'chocolate', mixins: ['brownie', 'fudge'] },
+  { base: 'vanilla', mixins: ['oreo', 'cookie-dough'] },
+  { base: 'strawberry', mixins: ['cheesecake', 'graham-cracker'] }
+];
+
+const nutritionData = calculator.batchCalculate(menu);
+```
+
+### Custom Ingredients
+
+```javascript
+// Add your own ingredients
+calculator.addCustomIngredient({
+  name: 'custom-topping',
+  calories: 45,
+  fat: 2.5,
+  carbs: 5,
+  protein: 1,
+  allergens: ['milk']
+});
+```
+
+### Export Formats
+
+```javascript
+// Export as JSON
+creation.exportJSON();
+
+// Export as FDA-compliant nutrition label
+creation.exportNutritionLabel();
+
+// Export as CSV
+creation.exportCSV();
+```
+
+## 💡 Real-World Integration
+
+For those interested in exploring actual ice cream menu options and nutritional information, resources like https://coldstonemenu.com provide comprehensive details about available flavors, mix-ins, and pricing at Cold Stone Creamery locations. This library aims to provide similar calculation capabilities for developers building food-related applications.
+
+## 🧪 Testing
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+Run tests with coverage:
+
+```bash
+npm run test:coverage
+```
+
+## 📊 API Reference
+
+### `IceCreamCalculator`
+
+Main calculator class for creating and managing ice cream nutritional calculations.
+
+#### Methods
+
+- `create(options)` - Create a new ice cream with specified options
+- `addCustomIngredient(ingredient)` - Add custom ingredient data
+- `batchCalculate(items)` - Calculate nutrition for multiple items
+- `getIngredientList()` - Get list of all available ingredients
+
+### `IceCreamCreation`
+
+Represents a single ice cream creation.
+
+#### Methods
+
+- `getNutrition()` - Get complete nutritional information
+- `getCalories()` - Get total calories
+- `hasAllergen(allergen)` - Check for specific allergen
+- `exportJSON()` - Export as JSON
+- `exportNutritionLabel()` - Generate nutrition label
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+
+### Development Setup
+
+```bash
+git clone https://github.com/yourusername/icecream-nutrition-calc.git
+cd icecream-nutrition-calc
+npm install
+npm run dev
+```
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- USDA FoodData Central for nutritional data references
+- The open-source community for inspiration and support
+- Ice cream enthusiasts everywhere for making this project relevant
+
+## 📮 Contact & Support
+
+- **Issues**: [GitHub Issues](https://github.com/yourusername/icecream-nutrition-calc/issues)
+- **Email**: support@icecreamcalc.dev
+- **Twitter**: [@icecreamcalc](https://twitter.com/icecreamcalc)
+
+## 🗺️ Roadmap
+
+- [ ] Add support for dairy-free and vegan options
+- [ ] Implement AI-powered recommendations
+- [ ] Create mobile SDK (iOS/Android)
+- [ ] Add international nutritional standards
+- [ ] Build web-based visualization tool
+- [ ] Integration with popular health tracking apps
+
+---
+
+**Made with 🍦 by developers who love ice cream**
+
+*Star this repo if you find it useful!*
